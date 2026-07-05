@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Super Mario</title>
+    <link rel="stylesheet" href="./css/exfinal.css">
+</head>
+
+<body>
+
+    <!-- cabeçalho: contador de atualizações + botões de tema, cores e reset -->
+    <header class="header-container">
+        <div class="contador-container">
+            <span class="contador-titulo">Perfil Atualizado</span>
+            <div id="contador" class="contador-numero">0000</div>
+        </div>
+
+        <div class="botoes-topo">
+            <button id="btn-tema" class="btn-retro">Tema</button>
+            <button id="btn-cores" class="btn-retro btn-verde">Cores</button>
+            <button id="btn-reset" class="btn-retro btn-mario">Reset</button>
+        </div>
+    </header>
+
+    <main class="main-layout">
+
+        <!-- coluna esquerda: botões de ação e lista de hobbies -->
+        <section class="coluna lateral">
+            <div class="bloco-interativo">
+                <button id="btn-fotos" class="btn-acao btn-laranja">Fotos</button>
+                <button id="btn-hobby" class="btn-acao btn-roxo">Hobby</button>
+                <!-- o botão "modo turbo" é criado aqui dentro pelo script.js -->
+            </div>
+
+            <div class="container-hobbies">
+                <h3>Meus Hobbies:</h3>
+                <ul id="lista-hobbies">
+                    <li>Corrida</li>
+                    <li>Sair com amigos</li>
+                    <li>Jogar Super Mario</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- coluna central: título, avatar e dados do perfil -->
+        <section class="coluna central">
+            <div class="titulo-portfolio">
+                <h1>PORTFÓLIO</h1>
+                <div class="badges">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>Java Script</span>
+                </div>
+            </div>
+
+            <div class="avatar-container">
+                <img id="img-principal" src="./image/img05.png" alt="Avatar">
+            </div>
+
+            <div class="dados-perfil">
+                <h2 id="display-nome">Super Mario</h2>
+                <p id="display-frase">Corro mais rápido do que os erros que eu crio no código!</p>
+            </div>
+        </section>
+
+        <!-- coluna direita: formulário de personalização do perfil -->
+        <section class="coluna lateral">
+            <div class="card-formulario">
+                <h3>Personalizar</h3>
+                <form id="form-perfil">
+                    <div class="campo">
+                        <label for="input-nome">Nome:*</label>
+                        <input type="text" id="input-nome" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="input-frase">Apresentação:*</label>
+                        <input type="text" id="input-frase" placeholder="Se apresente em poucas palavras" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="input-cor">Cor favorita:</label>
+                        <input type="color" id="input-cor" value="#5c94fc">
+                    </div>
+
+                    <div class="campo">
+                        <label for="input-foto">Foto:</label>
+                        <input type="file" id="input-foto" accept="image/*">
+                    </div>
+
+                    <button type="submit" class="btn-submit">Atualizar Perfil</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape-creditos">
+        <p>Projeto Final JS - Copyright © 2026 Alesandra Batista. All rights reserved.</p>
+    </footer>
+
+    <!-- todo o js do projeto fica neste ficheiro externo -->
+    <script src="./js/script.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* ========================================================
+   VARIÁVEIS DE CORES (Tons Suaves do Universo do Mario)
+   ======================================================== */
+:root {
+    --bg-principal: #7da5fa;
+    /* Azul céu suave */
+    --bg-coluna: rgba(255, 255, 255, 0.15);
+    --border-coluna: rgba(255, 255, 255, 0.4);
+    --text-claro: #ffffff;
+    --mario-escuro: #212121;
+
+    /* Cores dos Botões (Sem repetição) */
+    --cor-tema: #ffd54f;
+    /* Amarelo ouro suave */
+    --cor-cores: #4caf50;
+    /* Verde folha suave */
+    --cor-reset: #e04a4a;
+    /* Vermelho Mario suave */
+    --cor-fotos: #ffffff;
+    /* Branco puro */
+    --cor-hobby: #9c27b0;
+    /* Roxo pastel */
+    --cor-turbo: #ff7043;
+    /* Laranja cenoura */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Press Start 2P', monospace;
+}
+
+body {
+    /* background-color: var(--bg-principal); */
+    background-image: url('../image/dia.png');
+    color: var(--text-claro);
+    padding: 30px;
+    transition: background 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* ========================================================
+   MODO ESCURO (Alteração apenas no fundo principal)
+   ======================================================== */
+body.dark-mode {
+    /* background-color: #1a1625 !important; */
+    background-image: url('../image/noite.png');
+    /* Transforma apenas o azul em escuro */
+}
+
+/* Header */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.contador-container {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 12px 20px;
+    border: 4px solid var(--text-claro);
+    border-radius: 8px;
+    box-shadow: -4px 4px 0px var(--mario-escuro);
+}
+
+.contador-titulo {
+    font-size: 9px;
+    display: block;
+    margin-bottom: 8px;
+    color: #ffd54f;
+}
+
+.contador-numero {
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+/* Botões Superiores */
+.botoes-topo {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-retro {
+    padding: 12px 24px;
+    font-size: 11px;
+    border: 4px solid var(--mario-escuro);
+    color: var(--mario-escuro);
+    cursor: pointer;
+    box-shadow: -4px 4px 0px var(--mario-escuro);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.btn-retro:active,
+.btn-acao:active,
+.btn-submit:active {
+    box-shadow: 0px 0px 0px var(--mario-escuro);
+    transform: translate(-4px, 4px);
+}
+
+/* Cores específicas dos botões do topo */
+#btn-tema {
+    background-color: var(--cor-tema);
+}
+
+#btn-cores {
+    background-color: var(--cor-cores);
+    color: white;
+}
+
+#btn-reset {
+    background-color: var(--cor-reset);
+    color: white;
+    border-radius: 12px;
+}
+
+/* Layout Principal */
+.main-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    flex-grow: 1;
+    margin-bottom: 40px;
+}
+
+.coluna {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    background: var(--bg-coluna);
+    border: 4px solid var(--border-coluna);
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 450px;
+}
+
+.coluna.central {
+    flex: 1.4;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.22);
+    border: 4px solid var(--text-claro);
+}
+
+/* Botões de Ações Laterais */
+.bloco-interativo {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.btn-acao {
+    padding: 15px;
+    font-size: 11px;
+    border: 4px solid var(--mario-escuro);
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: -4px 4px 0px var(--mario-escuro);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+/* Cores específicas dos botões laterais */
+#btn-fotos {
+    background-color: var(--cor-fotos);
+    color: var(--mario-escuro);
+}
+
+#btn-hobby {
+    background-color: var(--cor-hobby);
+    color: white;
+}
+
+#btn-surpresa {
+    background-color: var(--cor-turbo);
+    color: white;
+}
+
+/* Hobbies e Formulário */
+.container-hobbies,
+.card-formulario {
+    width: 100%;
+}
+
+.container-hobbies h3,
+.card-formulario h3 {
+    font-size: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.4);
+    padding-bottom: 10px;
+}
+
+.container-hobbies ul {
+    list-style: none;
+}
+
+.container-hobbies li {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 10px;
+    margin-bottom: 8px;
+    font-size: 9px;
+    border-left: 4px solid #ffd54f;
+    line-height: 1.4;
+}
+
+/* Perfil Central */
+.titulo-portfolio h1 {
+    font-size: 28px;
+    text-shadow: 4px 4px var(--mario-escuro);
+    margin-bottom: 12px;
+}
+
+.badges span {
+    font-size: 9px;
+    background: var(--mario-escuro);
+    padding: 5px 10px;
+    margin: 0 4px;
+    border: 2px solid var(--text-claro);
+    display: inline-block;
+}
+
+.avatar-container {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 6px solid var(--text-claro);
+    overflow: hidden;
+    margin: 25px 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    background: #fff;
+}
+
+.avatar-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dados-perfil h2 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #ffd54f;
+}
+
+.dados-perfil p {
+    font-size: 10px;
+    color: var(--text-claro);
+    line-height: 1.5;
+}
+
+/* Campos do Formulário */
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.campo label {
+    font-size: 9px;
+}
+
+.campo input[type="text"] {
+    padding: 10px;
+    font-size: 9px;
+    border: 3px solid var(--mario-escuro);
+    border-radius: 4px;
+}
+
+.campo input[type="color"] {
+    width: 100%;
+    height: 35px;
+    border: 3px solid var(--mario-escuro);
+    cursor: pointer;
+    background: none;
+}
+
+.campo input[type="file"] {
+    font-family: Arial, sans-serif !important;
+    font-size: 14px !important;
+    color: var(--text-claro);
+    margin-top: 4px;
+}
+
+.campo input[type="file"]::-webkit-file-upload-button {
+    font-family: Arial, sans-serif !important;
+    font-size: 12px !important;
+    padding: 6px 12px;
+    background-color: #ffd54f;
+    color: var(--mario-escuro);
+    border: 2px solid var(--mario-escuro);
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    font-size: 10px;
+    background-color: var(--text-claro);
+    color: var(--mario-escuro);
+    border: 3px solid var(--mario-escuro);
+    cursor: pointer;
+    box-shadow: -4px 4px 0px var(--mario-escuro);
+}
+
+input:invalid {
+    border: 2px dashed red;
+}
+
+input:valid {
+    border: 2px solid black;
+}
+
+/* Rodapé */
+.rodape-creditos {
+    text-align: center;
+    padding: 20px 0;
+    width: 100%;
+    margin-top: auto;
+}
+
+.rodape-creditos p {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 0.5px;
+}
+
+/* ========================================================
+   RESPONSIVIDADE (Para ecrãs pequenos / Telemóveis)
+   ======================================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .main-layout,
+    body {
+        flex-direction: column;
+        /* Em vez de ficar lado a lado, os blocos ficam uns abaixo dos outros */
+        align-items: center;
+    }
+
+    .coluna,
+    #portfolio,
+    #personalizar {
+        width: 100% !important;
+        /* Passam a ocupar a largura total do ecrã do telemóvel */
+        max-width: 100%;
+    }
+
+    .header-container {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .botoes-topo {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
